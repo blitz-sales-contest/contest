@@ -1,5 +1,5 @@
 {
- "through": "2026-12-05",
+ "through": "2026-12-06",
  "rule": "Brands closed won in HubSpot from 1 Oct 2026 (team reps), plus brands owned by a team rep (KAM in Metabase potential_map_final) whose first-ever order came on or after 1 Oct 2026 even if the deal closed earlier. Orders created per month from Metabase (metrics_user_service_city_zone), all service types. Accounts that were already shipping before the deal (e.g. HealthKart NDD) are not counted.",
  "brands": [
   {
@@ -26,7 +26,7 @@
    "orders": {
     "2026-10": 2035,
     "2026-11": 5313,
-    "2026-12": 1301
+    "2026-12": 1527
    }
   },
   {
@@ -78,7 +78,7 @@
    ],
    "orders": {
     "2026-11": 390,
-    "2026-12": 341
+    "2026-12": 430
    }
   },
   {
@@ -118,7 +118,7 @@
    "orders": {
     "2026-10": 47,
     "2026-11": 3595,
-    "2026-12": 770
+    "2026-12": 933
    }
   },
   {
@@ -156,7 +156,7 @@
    ],
    "orders": {
     "2026-11": 41,
-    "2026-12": 18
+    "2026-12": 20
    }
   },
   {
@@ -181,7 +181,7 @@
    ],
    "orders": {
     "2026-11": 1546,
-    "2026-12": 634
+    "2026-12": 682
    }
   },
   {
@@ -207,7 +207,7 @@
    ],
    "orders": {
     "2026-11": 151,
-    "2026-12": 46
+    "2026-12": 55
    }
   },
   {
@@ -220,7 +220,7 @@
    ],
    "orders": {
     "2026-11": 3458,
-    "2026-12": 457
+    "2026-12": 556
    }
   },
   {
@@ -275,7 +275,7 @@
    ],
    "orders": {
     "2026-11": 772,
-    "2026-12": 431
+    "2026-12": 517
    }
   },
   {
@@ -288,7 +288,7 @@
    ],
    "orders": {
     "2026-11": 39,
-    "2026-12": 23
+    "2026-12": 25
    }
   },
   {
@@ -391,7 +391,7 @@
    "orders": {
     "2026-10": 33,
     "2026-11": 36,
-    "2026-12": 45
+    "2026-12": 49
    },
    "via": "first order this quarter"
   },
