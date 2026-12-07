@@ -558,7 +558,7 @@
             <div class="num" id="c-moved">—</div><div class="lbl">Progressed past LQ</div></div>
             <div class="bot">Converted to won: <b id="c-won">—</b></div></div>
           <div class="sc" style="--c: var(--mint)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
-            <div class="num" id="c-nov">—</div><div class="lbl">Deals won in November</div></div>
+            <div class="num" id="c-nov">—</div><div class="lbl">Deals won in <span id="c-nov-lbl">this month</span></div></div>
             <div class="bot"><span>Quarter to date <b id="c-qtd">—</b></span></div></div>
         </div>
         <div class="two">
@@ -566,7 +566,7 @@
           <div class="panel"><h3>Awards</h3>
             <div class="awards">
               <div class="aw" style="--c: var(--peach)"><small>Weekly</small><b>Weekly Star</b><span>3 qualified leads every weekday, 15 a week</span></div>
-              <div class="aw" style="--c: var(--sky)"><small>Monthly</small><b>Monthly Star</b><span>12 deals won in November</span></div>
+              <div class="aw" style="--c: var(--sky)"><small>Monthly</small><b>Monthly Star</b><span id="aw-monthly">12 deals won this month</span></div>
               <div class="aw" style="--c: var(--lav)"><small>Quarterly</small><b>Quarterly Champion</b><span>Most deals won, Oct–Dec</span></div>
             </div>
           </div>
@@ -600,7 +600,7 @@
         <h2 class="vh">Closures Leaderboard</h2>
         <div class="panel tw">
           <table>
-            <thead><tr><th class="l">Rank</th><th class="l">Rep</th><th>Quarter wins</th><th>Nov wins</th><th>Still needed</th><th class="l">Monthly Star</th></tr></thead>
+            <thead><tr><th class="l">Rank</th><th class="l">Rep</th><th>Quarter wins</th><th id="lb-month-th">Month wins</th><th>Still needed</th><th class="l">Monthly Star</th></tr></thead>
             <tbody id="won-rows"></tbody>
           </table>
         </div>
@@ -864,6 +864,8 @@
 
 const REPS = ['Krutika Pawar', 'Noor Mohammed', 'Prathush Nair', 'Pritam Mazumdar'];
 const DAY = 3, WEEK = 15, MONTH = 12, START = '2026-11-02';
+const MONTH_NAMES = { '2026-11': 'November', '2026-12': 'December' };
+const curMonth = () => { const m = today().slice(0, 7); return MONTH_NAMES[m] ? m : (m < '2026-11' ? '2026-11' : '2026-12'); };
 const FIRST_WEEK = Date.UTC(2026, 9, 5), LAST_DAY = Date.UTC(2026, 11, 27);
 const STAGE_KEY = { qualifiedtobuy: 'lq', '48215108': 'nurture', decisionmakerboughtin: 'negotiation', '1014542596': 'agreement', closedwon: 'won' };
 const STAGE_LABEL = { qualifiedtobuy: 'Lead Qualified', '48215108': 'Nurture & Follow-up', decisionmakerboughtin: 'Negotiation & Review', '1014542596': 'Agreement & Activation', closedwon: 'Closed Won', closedlost: 'Closed Lost' };
@@ -928,9 +930,10 @@ function compute() {
     }
   }
   // won board
+  const cm = curMonth();
   WON = REPS.map((owner) => {
     const days = won.filter((d) => d.owner === owner).map((d) => istDay(d.at));
-    const nov = days.filter((x) => x >= '2026-11-01' && x <= '2026-11-30').length;
+    const nov = days.filter((x) => x.slice(0, 7) === cm).length;
     const qtd = days.filter((x) => x >= '2026-10-01' && x <= '2026-12-31').length;
     return { owner, nov, togo: Math.max(0, MONTH - nov), mstar: nov >= MONTH ? 'Achieved' : 'In progress', qtd };
   });
@@ -983,6 +986,10 @@ function render() {
   const wt = WON[WON.length - 1];
   $('c-nov').textContent = wt.nov;
   $('c-qtd').textContent = wt.qtd;
+  const cmName = MONTH_NAMES[curMonth()];
+  $('c-nov-lbl').textContent = cmName;
+  $('aw-monthly').textContent = MONTH + ' deals won in ' + cmName;
+  $('lb-month-th').textContent = cmName.slice(0, 3) + ' wins';
 
   // leader spotlight
   {
