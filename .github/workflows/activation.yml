@@ -1,0 +1,72 @@
+name: Refresh Activation tracker
+
+# Runs on its own schedule, separate from the contest/SDR refresh (every 15 min):
+# once before the working day starts and once mid-afternoon, so the numbers are
+# ready when people log in rather than changing under them all day.
+on:
+  schedule:
+    - cron: '30 2 * * 1-5'   # 8:00 AM IST, Mon-Fri
+    - cron: '30 10 * * 1-5'  # 4:00 PM IST, Mon-Fri
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull Activation tracker (Closed Won vs Metabase pickups)
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          METABASE_URL: ${{ secrets.METABASE_URL }}
+          METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
+        run: node scripts/fetch-activation.mjs
+      # Unlike data.json/news.json (every 15 min, never committed), this runs twice a
+      # day, so it's committed: that way every deploy in between (contest/SDR refreshes)
+      # still has the latest Activation numbers instead of losing the tab.
+      - name: Commit activation.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- site/activation.json; then
+            git add site/activation.json
+            git commit -m "Refresh Activation tracker"
+            git push
+          else
+            echo "No change in site/activation.json"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # GitHub sometimes can't see the just-uploaded artifact yet; wait and retry instead of failing.
+      - id: deploy1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retry
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before last retry
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 60
+      - id: deploy
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4

@@ -494,6 +494,8 @@
       <a href="#winners" data-v="winners"><svg viewBox="0 0 24 24"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>Wall of Fame</a>
           <div class="grp" style="padding-left:12px">VIRTUAL SDR</div>
       <a href="#sdr" data-v="sdr"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="M19 3l2 2-2 2"/></svg>SDR Pipeline</a>
+          <div class="grp" style="padding-left:12px">ACTIVATION</div>
+      <a href="#activation" data-v="activation"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>60-Day Tracker</a>
           <div class="grp" style="padding-left:12px">OKRS · OND 2026</div>
       <a href="#okr" data-v="okr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>OKR View</a>
       <a href="#growth" data-v="growth"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>YoY &amp; QoQ</a>
@@ -812,6 +814,62 @@
         </div>
       </section>
 
+      <section class="view" id="v-activation">
+        <h2 class="vh">Activation · first 60 days after Closed Won</h2>
+        <p class="cmp-sub" id="act-sub">Every Closed Won deal (Sales Pipeline), grouped by Org ID: committed DRR from HubSpot vs the last 7 days of actual pickups from Metabase, tracked through Setup (D0–7) → Ramp (D8–21) → Scale (D22–45) → Stabilise (D46–60) before handover to a KAM.</p>
+        <div class="err" id="act-err" hidden></div>
+        <div class="cards">
+          <div class="sc" style="--c: var(--sky)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
+            <div class="num" id="act-total">—</div><div class="lbl">Brands in window</div></div>
+            <div class="bot"><b id="act-live">—</b> have shipped at least once</div></div>
+          <div class="sc" style="--c: var(--mint)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
+            <div class="num" id="act-green">—</div><div class="lbl">On track</div></div>
+            <div class="bot">meeting the current gate</div></div>
+          <div class="sc" style="--c: var(--peach)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
+            <div class="num" id="act-amber">—</div><div class="lbl">Needs attention</div></div>
+            <div class="bot">HubSpot task to the ESM</div></div>
+          <div class="sc" style="--c: var(--rose)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
+            <div class="num" id="act-red">—</div><div class="lbl">Red</div></div>
+            <div class="bot">call the brand within 24h</div></div>
+          <div class="sc" style="--c: var(--lav)"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><span class="tag"><i class="dot"></i>LIVE</span>
+            <div class="num" id="act-ttfp">—</div><div class="lbl">Avg days to 1st pickup</div></div>
+            <div class="bot" id="act-ttfp-note">—</div></div>
+        </div>
+        <div class="panel">
+          <h3>ESM scorecard</h3>
+          <div class="tw"><table class="gt">
+            <thead><tr><th class="l">ESM</th><th>Brands</th><th>Live</th><th class="l">Green · Amber · Red</th><th>Days to 1st pickup</th><th>Median % of DRR (D14+)</th></tr></thead>
+            <tbody id="act-esm"></tbody>
+          </table></div>
+        </div>
+        <div class="two">
+          <div class="panel"><h3>Brands by phase</h3>
+            <div class="tw"><table class="gt">
+              <thead><tr><th class="l">Phase</th><th class="l">Window</th><th>Brands</th><th class="l">Green · Amber · Red</th></tr></thead>
+              <tbody id="act-phase"></tbody>
+            </table></div></div>
+          <div class="panel"><h3>Handover to KAM <span style="font-weight:400;color:var(--muted);font-size:12.5px">Day 45+</span></h3>
+            <div class="tw"><table class="gt">
+              <thead><tr><th class="l">Brand</th><th class="l">ESM</th><th>Day</th><th>Handover in</th><th>% of committed</th><th class="l">Outlook</th></tr></thead>
+              <tbody id="act-handover"></tbody>
+            </table></div></div>
+        </div>
+        <div class="panel">
+          <h3>Brand tracker <span style="font-weight:400;color:var(--muted);font-size:12.5px">Red first</span></h3>
+          <div class="tw"><table class="gt">
+            <thead><tr><th class="l">Brand</th><th class="l">ESM</th><th>Day of 60</th><th class="l">Phase</th><th>Committed DRR</th><th>7-day avg</th><th>% of committed</th><th class="l">Status</th><th class="l">Why</th></tr></thead>
+            <tbody id="act-rows"></tbody>
+          </table></div>
+        </div>
+        <div class="panel" id="act-noorg-wrap" hidden>
+          <h3>Closed Won without an Org ID <span style="font-weight:400;color:var(--muted);font-size:12.5px">can't be matched to Metabase pickups</span></h3>
+          <div class="tw"><table class="gt">
+            <thead><tr><th class="l">Deal</th><th class="l">ESM</th><th>Closed</th><th>Committed DRR</th></tr></thead>
+            <tbody id="act-noorg"></tbody>
+          </table></div>
+        </div>
+      </section>
+
       <section class="view" id="v-deals">
         <h2 class="vh">Qualified Deals</h2>
         <div class="dfil">
@@ -948,7 +1006,7 @@ function compute() {
 const initials = (n) => n.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
 const AV = ['#c9c3f5', '#bcd3fb', '#bfe8d2', '#f9d3b5'];
 const avatar = (name) => { const a = el('div', initials(name), 'avatar'); const i = REPS.indexOf(name); a.style.background = AV[i % AV.length]; a.style.color = '#222'; return a; };
-const VIEWS = ['overview', 'tracker', 'pipeline', 'leaderboard', 'compare', 'deals', 'okr', 'growth', 'download', 'winners', 'admin', 'sdr'];
+const VIEWS = ['overview', 'tracker', 'pipeline', 'leaderboard', 'compare', 'deals', 'okr', 'growth', 'download', 'winners', 'admin', 'sdr', 'activation'];
 let cmpRep = 'Team';
 
 function show() {
@@ -1988,6 +2046,91 @@ function renderSDRTasks(tbl, tr, pct, istDay) {
 }
 
 
+// ---------------- Activation (Closed Won -> 60 days -> KAM) ----------------
+let ACT = null;
+const ACT_COLOR = { Green: ['var(--ok-bg)', 'var(--ok-fg)'], Amber: ['var(--warn-bg)', 'var(--warn-fg)'], Red: ['var(--bad-bg)', 'var(--bad-fg)'], Setup: ['var(--off-bg)', 'var(--muted)'] };
+const actPill = (s) => { const [bg, fg] = ACT_COLOR[s] || ACT_COLOR.Setup; const sp = el('span', s, 'chip'); sp.style.background = bg; sp.style.color = fg; return sp; };
+function median(xs) { if (!xs.length) return null; const s = xs.slice().sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+async function loadActivation() {
+  try {
+    const res = await fetch('activation.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    ACT = await res.json();
+  } catch (e) { ACT = null; }
+  renderActivation();
+}
+function renderActivation() {
+  const err = $('act-err');
+  if (!ACT || !Array.isArray(ACT.rows)) {
+    err.textContent = ACT && ACT.error ? "Couldn't read Closed Won deals from HubSpot this sync." : 'Activation numbers load with the next data refresh (within 15 minutes).';
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  const rows = ACT.rows;
+  const live = rows.filter((r) => r.firstPickup);
+  const cnt = (s) => rows.filter((r) => r.status === s).length;
+  $('act-total').textContent = rows.length;
+  $('act-live').textContent = live.length;
+  $('act-green').textContent = cnt('Green');
+  $('act-amber').textContent = cnt('Amber');
+  $('act-red').textContent = cnt('Red');
+  const avgTtfp = live.length ? live.reduce((s, r) => s + r.ttfp, 0) / live.length : null;
+  $('act-ttfp').textContent = avgTtfp == null ? '—' : (Math.round(avgTtfp * 10) / 10);
+  const medPct = median(live.filter((r) => r.day >= 14).map((r) => r.pct));
+  $('act-ttfp-note').textContent = medPct == null ? 'median % of committed DRR (D14+)' : 'median ' + Math.round(medPct * 100) + '% of committed DRR (D14+)';
+  if (!ACT.metabase_on) err.hidden = false, err.textContent = 'Metabase isn’t connected yet, so this shows committed DRR only (no actual pickups).', err.hidden = (rows.length === 0);
+
+  const tbl = (id, list) => $(id).replaceChildren(...list);
+  const tr = (cells) => { const t = el('tr'); cells.forEach(([v, c]) => { if (v instanceof Node) { const td = el('td', null, c || ''); td.append(v); t.append(td); } else t.append(el('td', v == null ? '' : String(v), c || '')); }); return t; };
+  const pctTxt = (p) => Math.round(p * 100) + '%';
+
+  // ESM scorecard
+  const esms = [...new Set(rows.map((r) => r.esm))].sort((a, b) => rows.filter((r) => r.esm === b).length - rows.filter((r) => r.esm === a).length);
+  tbl('act-esm', esms.map((e) => {
+    const rs = rows.filter((r) => r.esm === e);
+    const lv = rs.filter((r) => r.firstPickup);
+    const t = lv.length ? Math.round((lv.reduce((s, r) => s + r.ttfp, 0) / lv.length) * 10) / 10 : null;
+    const m = median(lv.filter((r) => r.day >= 14).map((r) => r.pct));
+    const bar = el('div'); bar.style.cssText = 'display:inline-flex;height:8px;width:110px;border-radius:4px;overflow:hidden;vertical-align:middle;background:var(--off-bg)';
+    for (const [s, n] of [['Green', cntBy(rs, 'Green')], ['Amber', cntBy(rs, 'Amber')], ['Red', cntBy(rs, 'Red')], ['Setup', cntBy(rs, 'Setup')]]) if (n) { const seg = el('span'); seg.style.cssText = `flex:${n};background:${ACT_COLOR[s][1]}`; bar.append(seg); }
+    const label = el('span', ` ${cntBy(rs, 'Green')}·${cntBy(rs, 'Amber')}·${cntBy(rs, 'Red')}`, 'dim'); label.style.marginLeft = '8px';
+    const cell = el('span'); cell.append(bar, label);
+    return tr([[e, 'l'], [rs.length], [lv.length], [cell, 'l'], [t == null ? '—' : t + 'd'], [m == null ? '—' : pctTxt(m)]]);
+  }));
+  function cntBy(rs, s) { return rs.filter((r) => r.status === s).length; }
+
+  // By phase
+  const PHASE_WIN = { Setup: 'D0–7', Ramp: 'D8–21', Scale: 'D22–45', Stabilise: 'D46–60' };
+  tbl('act-phase', Object.keys(PHASE_WIN).map((p) => {
+    const rs = rows.filter((r) => r.phase === p);
+    const bar = el('div'); bar.style.cssText = 'display:inline-flex;height:8px;width:140px;border-radius:4px;overflow:hidden;vertical-align:middle;background:var(--off-bg)';
+    for (const s of ['Green', 'Amber', 'Red', 'Setup']) { const n = cntBy(rs, s); if (n) { const seg = el('span'); seg.style.cssText = `flex:${n};background:${ACT_COLOR[s][1]}`; bar.append(seg); } }
+    return tr([[p, 'l'], [PHASE_WIN[p], 'l dim'], [rs.length], [bar, 'l']]);
+  }));
+
+  // Handover to KAM (day 45+)
+  const handover = rows.filter((r) => r.day >= 45).sort((a, b) => b.day - a.day);
+  tbl('act-handover', handover.length ? handover.map((r) => {
+    const ok = r.pct >= 1;
+    return tr([[r.brand, 'l'], [r.esm, 'l'], ['D' + r.day], [Math.max(0, 60 - r.day) + 'd'], [pctTxt(r.pct)], [actPill(ok ? 'Green' : 'Red'), 'l']]);
+  }) : [tr([['No brands within 15 days of handover yet', 'l dim'], [''], [''], [''], [''], ['']])]);
+
+  // Brand tracker
+  const order = { Red: 0, Amber: 1, Setup: 2, Green: 3 };
+  const sorted = rows.slice().sort((a, b) => (order[a.status] - order[b.status]) || (b.day - a.day));
+  tbl('act-rows', sorted.length ? sorted.map((r) => tr([
+    [r.brand, 'l'], [r.esm, 'l'], ['D' + r.day], [r.phase, 'l'],
+    [fmtN(r.committedDrr)], [fmtN(r.avg7)], [pctTxt(r.pct)],
+    [actPill(r.status), 'l'], [r.reason, 'l'],
+  ])) : [tr([['No brands closed in this window yet', 'l dim'], [''], [''], [''], [''], [''], [''], [''], ['']])]);
+
+  // Closed Won without an Org ID
+  const noOrg = ACT.no_org_id || [];
+  $('act-noorg-wrap').hidden = !noOrg.length;
+  if (noOrg.length) tbl('act-noorg', noOrg.map(([id, name, owner, closedate, drr]) => tr([[name, 'l'], [owner, 'l'], [closedate ? fmtD(Date.parse(closedate)) : '—'], [fmtN(drr)]])));
+}
+
 // ---------------- News of the day ----------------
 const ago = (iso) => { const h = Math.round((Date.now() - Date.parse(iso)) / 36e5); return h < 1 ? 'just now' : h < 24 ? h + 'h ago' : Math.round(h / 24) + 'd ago'; };
 async function loadNews() {
@@ -2060,7 +2203,9 @@ loadWinners();
 loadNews();
 loadRealised().then(() => { if (DATA) renderOKR(); });
 load();
+loadActivation();
 setInterval(load, 5 * 60 * 1000);
+setInterval(loadActivation, 5 * 60 * 1000);
 setInterval(loadNews, 15 * 60 * 1000);
 </script>
 </body>
