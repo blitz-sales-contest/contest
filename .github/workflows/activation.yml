@@ -42,8 +42,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- site/activation.json; then
-            git add site/activation.json
+          git add site/activation.json
+          if ! git diff --cached --quiet -- site/activation.json; then
             git commit -m "Refresh Activation tracker"
             git push
           else
