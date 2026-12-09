@@ -1,5 +1,5 @@
 {
- "through": "2026-12-07",
+ "through": "2026-12-08",
  "rule": "Brands closed won in HubSpot from 1 Oct 2026 (team reps), plus brands owned by a team rep (KAM in Metabase potential_map_final) whose first-ever order came on or after 1 Oct 2026 even if the deal closed earlier. Orders created per month from Metabase (metrics_user_service_city_zone), all service types. Accounts that were already shipping before the deal (e.g. HealthKart NDD) are not counted.",
  "brands": [
   {
@@ -26,7 +26,7 @@
    "orders": {
     "2026-10": 2035,
     "2026-11": 5313,
-    "2026-12": 1817
+    "2026-12": 2036
    }
   },
   {
@@ -78,7 +78,7 @@
    ],
    "orders": {
     "2026-11": 390,
-    "2026-12": 518
+    "2026-12": 586
    }
   },
   {
@@ -104,7 +104,7 @@
    "orders": {
     "2026-10": 249,
     "2026-11": 1138,
-    "2026-12": 178
+    "2026-12": 218
    }
   },
   {
@@ -118,7 +118,7 @@
    "orders": {
     "2026-10": 47,
     "2026-11": 3595,
-    "2026-12": 1045
+    "2026-12": 1124
    }
   },
   {
@@ -181,7 +181,7 @@
    ],
    "orders": {
     "2026-11": 1546,
-    "2026-12": 711
+    "2026-12": 1190
    }
   },
   {
@@ -194,7 +194,7 @@
    ],
    "orders": {
     "2026-11": 130,
-    "2026-12": 23
+    "2026-12": 29
    }
   },
   {
@@ -207,7 +207,7 @@
    ],
    "orders": {
     "2026-11": 151,
-    "2026-12": 64
+    "2026-12": 72
    }
   },
   {
@@ -220,7 +220,7 @@
    ],
    "orders": {
     "2026-11": 3458,
-    "2026-12": 670
+    "2026-12": 746
    }
   },
   {
@@ -233,7 +233,7 @@
    ],
    "orders": {
     "2026-11": 790,
-    "2026-12": 457
+    "2026-12": 499
    }
   },
   {
@@ -254,7 +254,7 @@
    ],
    "orders": {
     "2026-11": 631,
-    "2026-12": 344
+    "2026-12": 403
    }
   },
   {
@@ -262,8 +262,12 @@
    "deal_id": "352922618585",
    "rep": "Krutika Pawar",
    "signed": "2026-11-20",
-   "accounts": [],
-   "orders": {}
+   "accounts": [
+    "clove oral care"
+   ],
+   "orders": {
+    "2026-12": 10
+   }
   },
   {
    "deal": "FitFeast",
@@ -275,7 +279,7 @@
    ],
    "orders": {
     "2026-11": 772,
-    "2026-12": 570
+    "2026-12": 649
    }
   },
   {
@@ -288,7 +292,7 @@
    ],
    "orders": {
     "2026-11": 39,
-    "2026-12": 32
+    "2026-12": 38
    }
   },
   {
@@ -309,8 +313,12 @@
    "deal_id": "336715219671",
    "rep": "Krutika Pawar",
    "signed": "2026-11-23",
-   "accounts": [],
-   "orders": {}
+   "accounts": [
+    "NUA"
+   ],
+   "orders": {
+    "2026-12": 3
+   }
   },
   {
    "deal": "Play Blue (Quick)",
@@ -362,7 +370,7 @@
    ],
    "orders": {
     "2026-11": 10,
-    "2026-12": 49
+    "2026-12": 63
    }
   },
   {
@@ -376,7 +384,7 @@
    "orders": {
     "2026-10": 2,
     "2026-11": 143,
-    "2026-12": 7
+    "2026-12": 9
    },
    "via": "first order this quarter"
   },
@@ -391,7 +399,7 @@
    "orders": {
     "2026-10": 33,
     "2026-11": 36,
-    "2026-12": 65
+    "2026-12": 74
    },
    "via": "first order this quarter"
   },
@@ -425,16 +433,15 @@
   },
   {
    "deal": "CannazoIndia",
-   "deal_id": null,
+   "deal_id": "374600565480",
    "rep": "Prathush Nair",
-   "signed": "2026-12-02",
+   "signed": "2026-12-08",
    "accounts": [
     "CannazoIndia"
    ],
    "orders": {
-    "2026-12": 9
-   },
-   "via": "first order this quarter"
+    "2026-12": 80
+   }
   },
   {
    "deal": "Femella Fashion",
@@ -458,17 +465,37 @@
   },
   {
    "deal": "ShipCorrect",
-   "deal_id": null,
+   "deal_id": "372464776930",
    "rep": "Pritam Mazumdar",
-   "signed": "2026-11-18",
+   "signed": "2026-12-08",
    "accounts": [
     "ShipCorrect"
    ],
    "orders": {
     "2026-11": 183,
-    "2026-12": 225
-   },
-   "via": "first order this quarter"
+    "2026-12": 306
+   }
+  },
+  {
+   "deal": "V-Mart RE+LM",
+   "deal_id": "360911214294",
+   "rep": "Noor Mohammed",
+   "signed": "2026-12-04",
+   "accounts": [],
+   "orders": {}
+  },
+  {
+   "deal": "The Upside",
+   "deal_id": "358330307262",
+   "rep": "Pritam Mazumdar",
+   "signed": "2026-12-08",
+   "accounts": [
+    "The Upside"
+   ],
+   "orders": {
+    "2026-11": 6,
+    "2026-12": 84
+   }
   }
  ]
 }
