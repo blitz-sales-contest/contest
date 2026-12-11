@@ -159,6 +159,7 @@
   .dsel select { min-width: 190px; }
   .rowhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
   .rowhead h3 { margin: 0; }
+  .dsel-grp { display: flex; flex-wrap: wrap; gap: 14px; }
   .dsum { margin-left: auto; font-size: 13.5px; color: var(--muted); }
   .dsum b { color: var(--fg); }
   table.mt th, table.mt td { text-align: right; }
@@ -809,22 +810,27 @@
         </div>
         <div class="panel">
           <div class="rowhead"><h3>Every Virtual SDR lead</h3>
-            <label class="dsel">Stage
-              <select id="sdr-row-stage" aria-label="Filter by stage">
-                <option value="all">All stages</option>
-                <option value="appointmentscheduled">Appointment to be scheduled</option>
-                <option value="qualifiedtobuy">Lead Qualified</option>
-                <option value="48215108">Lead Nurture &amp; Follow up</option>
-                <option value="presentationscheduled">Proposal Sent</option>
-                <option value="decisionmakerboughtin">Negotiation &amp; Review</option>
-                <option value="contractsent">Contract sent</option>
-                <option value="1014542596">Agreement and Activation</option>
-                <option value="closedwon">Closed Won</option>
-                <option value="closedlost">Closed Lost</option>
-                <option value="1016858950">Churned</option>
-                <option value="49708155">Details Missing</option>
-              </select>
-            </label>
+            <div class="dsel-grp">
+              <label class="dsel">Owner
+                <select id="sdr-row-owner" aria-label="Filter by lead owner"><option value="all">All owners</option></select>
+              </label>
+              <label class="dsel">Stage
+                <select id="sdr-row-stage" aria-label="Filter by stage">
+                  <option value="all">All stages</option>
+                  <option value="appointmentscheduled">Appointment to be scheduled</option>
+                  <option value="qualifiedtobuy">Lead Qualified</option>
+                  <option value="48215108">Lead Nurture &amp; Follow up</option>
+                  <option value="presentationscheduled">Proposal Sent</option>
+                  <option value="decisionmakerboughtin">Negotiation &amp; Review</option>
+                  <option value="contractsent">Contract sent</option>
+                  <option value="1014542596">Agreement and Activation</option>
+                  <option value="closedwon">Closed Won</option>
+                  <option value="closedlost">Closed Lost</option>
+                  <option value="1016858950">Churned</option>
+                  <option value="49708155">Details Missing</option>
+                </select>
+              </label>
+            </div>
           </div>
           <p class="cmp-sub" id="sdr-row-sub"></p>
           <div class="tw"><table class="gt">
@@ -2029,13 +2035,24 @@ function renderSDR() {
 
   renderSDRTasks(tbl, tr, pct, istDay);
 
-  const list = rows.filter((r) => sdrRowStage === 'all' || r.stage === sdrRowStage).sort((a, b) => ((a.created || '') < (b.created || '') ? 1 : -1));
+  const owners = [...new Set(rows.map((r) => r.rep).filter(Boolean))].sort();
+  if (sdrRowOwner !== 'all' && !owners.includes(sdrRowOwner)) sdrRowOwner = 'all';
+  const mkOpt = (value, text) => { const o = el('option', text); o.value = value; return o; };
+  const ownerSel = $('sdr-row-owner');
+  ownerSel.replaceChildren(mkOpt('all', 'All owners'), ...owners.map((o) => mkOpt(o, o)));
+  ownerSel.value = sdrRowOwner;
+
+  const list = rows.filter((r) => (sdrRowStage === 'all' || r.stage === sdrRowStage) && (sdrRowOwner === 'all' || r.rep === sdrRowOwner))
+    .sort((a, b) => ((a.created || '') < (b.created || '') ? 1 : -1));
   tbl('sdr-rows', list.length ? list.map((r) => tr([[r.name, 'l'], [r.rep, 'l'], [r.prio, 'l'], [r.cat, 'l'], [SDR_STAGE[r.stage] || r.stage, 'l'], [r.pitch, 'l'], [r.variant, 'l'],
-    [r.created ? fmtD(Date.parse(r.created) + 19800000) : ''], [r.drr == null ? '' : r.drr.toLocaleString('en-IN')]])) : [tr([['No leads at this stage', 'l dim'], [''], [''], [''], [''], [''], [''], [''], ['']])]);
-  $('sdr-row-sub').textContent = sdrRowStage === 'all' ? list.length + ' lead' + (list.length === 1 ? '' : 's') + ' total' : list.length + ' lead' + (list.length === 1 ? '' : 's') + ' · ' + (SDR_STAGE[sdrRowStage] || sdrRowStage);
+    [r.created ? fmtD(Date.parse(r.created) + 19800000) : ''], [r.drr == null ? '' : r.drr.toLocaleString('en-IN')]])) : [tr([['No leads match these filters', 'l dim'], [''], [''], [''], [''], [''], [''], [''], ['']])]);
+  const subBits = [list.length + ' lead' + (list.length === 1 ? '' : 's')];
+  if (sdrRowOwner !== 'all') subBits.push(sdrRowOwner);
+  if (sdrRowStage !== 'all') subBits.push(SDR_STAGE[sdrRowStage] || sdrRowStage);
+  $('sdr-row-sub').textContent = subBits.join(' · ') + (subBits.length === 1 ? ' total' : '');
 }
 
-let sdrRowStage = 'all';
+let sdrRowStage = 'all', sdrRowOwner = 'all';
 
 function renderSDRTasks(tbl, tr, pct, istDay) {
   const err = $('sdr-task-err');
@@ -2212,6 +2229,7 @@ $('legend').append(...STAGES.map(([, name], i) => { const s = el('span'); const 
 $('deal-month').addEventListener('change', (e) => { dealMonth = e.target.value; render(); });
 $('deal-stage').addEventListener('change', (e) => { dealStage = e.target.value; render(); });
 $('sdr-row-stage').addEventListener('change', (e) => { sdrRowStage = e.target.value; renderSDR(); });
+$('sdr-row-owner').addEventListener('change', (e) => { sdrRowOwner = e.target.value; renderSDR(); });
 $('period').addEventListener('change', (e) => { period = e.target.value; render(); });
 const setFold = (f) => { document.querySelector('.app').classList.toggle('folded', f); try { localStorage.setItem('nc-folded', f ? '1' : '0'); } catch (e) {} };
 $('fold').addEventListener('click', () => setFold(true));
