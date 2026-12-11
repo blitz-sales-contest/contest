@@ -157,6 +157,8 @@
   .dfil { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .dsel { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 500; }
   .dsel select { min-width: 190px; }
+  .rowhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .rowhead h3 { margin: 0; }
   .dsum { margin-left: auto; font-size: 13.5px; color: var(--muted); }
   .dsum b { color: var(--fg); }
   table.mt th, table.mt td { text-align: right; }
@@ -806,7 +808,25 @@
             </table></div></div>
         </div>
         <div class="panel">
-          <h3>Every Virtual SDR lead</h3>
+          <div class="rowhead"><h3>Every Virtual SDR lead</h3>
+            <label class="dsel">Stage
+              <select id="sdr-row-stage" aria-label="Filter by stage">
+                <option value="all">All stages</option>
+                <option value="appointmentscheduled">Appointment to be scheduled</option>
+                <option value="qualifiedtobuy">Lead Qualified</option>
+                <option value="48215108">Lead Nurture &amp; Follow up</option>
+                <option value="presentationscheduled">Proposal Sent</option>
+                <option value="decisionmakerboughtin">Negotiation &amp; Review</option>
+                <option value="contractsent">Contract sent</option>
+                <option value="1014542596">Agreement and Activation</option>
+                <option value="closedwon">Closed Won</option>
+                <option value="closedlost">Closed Lost</option>
+                <option value="1016858950">Churned</option>
+                <option value="49708155">Details Missing</option>
+              </select>
+            </label>
+          </div>
+          <p class="cmp-sub" id="sdr-row-sub"></p>
           <div class="tw"><table class="gt">
             <thead><tr><th class="l">Deal</th><th class="l">Owner</th><th class="l">Priority</th><th class="l">Category</th><th class="l">Stage</th><th class="l">Pitch line</th><th class="l">Email</th><th>Created</th><th>DRR</th></tr></thead>
             <tbody id="sdr-rows"></tbody>
@@ -2009,10 +2029,13 @@ function renderSDR() {
 
   renderSDRTasks(tbl, tr, pct, istDay);
 
-  const list = rows.slice().sort((a, b) => ((a.created || '') < (b.created || '') ? 1 : -1));
-  tbl('sdr-rows', list.map((r) => tr([[r.name, 'l'], [r.rep, 'l'], [r.prio, 'l'], [r.cat, 'l'], [SDR_STAGE[r.stage] || r.stage, 'l'], [r.pitch, 'l'], [r.variant, 'l'],
-    [r.created ? fmtD(Date.parse(r.created) + 19800000) : ''], [r.drr == null ? '' : r.drr.toLocaleString('en-IN')]])));
+  const list = rows.filter((r) => sdrRowStage === 'all' || r.stage === sdrRowStage).sort((a, b) => ((a.created || '') < (b.created || '') ? 1 : -1));
+  tbl('sdr-rows', list.length ? list.map((r) => tr([[r.name, 'l'], [r.rep, 'l'], [r.prio, 'l'], [r.cat, 'l'], [SDR_STAGE[r.stage] || r.stage, 'l'], [r.pitch, 'l'], [r.variant, 'l'],
+    [r.created ? fmtD(Date.parse(r.created) + 19800000) : ''], [r.drr == null ? '' : r.drr.toLocaleString('en-IN')]])) : [tr([['No leads at this stage', 'l dim'], [''], [''], [''], [''], [''], [''], [''], ['']])]);
+  $('sdr-row-sub').textContent = sdrRowStage === 'all' ? list.length + ' lead' + (list.length === 1 ? '' : 's') + ' total' : list.length + ' lead' + (list.length === 1 ? '' : 's') + ' · ' + (SDR_STAGE[sdrRowStage] || sdrRowStage);
 }
+
+let sdrRowStage = 'all';
 
 function renderSDRTasks(tbl, tr, pct, istDay) {
   const err = $('sdr-task-err');
@@ -2188,6 +2211,7 @@ async function load() {
 $('legend').append(...STAGES.map(([, name], i) => { const s = el('span'); const sw = el('i'); sw.style.background = color(i); s.append(sw, name); return s; }));
 $('deal-month').addEventListener('change', (e) => { dealMonth = e.target.value; render(); });
 $('deal-stage').addEventListener('change', (e) => { dealStage = e.target.value; render(); });
+$('sdr-row-stage').addEventListener('change', (e) => { sdrRowStage = e.target.value; renderSDR(); });
 $('period').addEventListener('change', (e) => { period = e.target.value; render(); });
 const setFold = (f) => { document.querySelector('.app').classList.toggle('folded', f); try { localStorage.setItem('nc-folded', f ? '1' : '0'); } catch (e) {} };
 $('fold').addEventListener('click', () => setFold(true));
