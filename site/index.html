@@ -24,12 +24,12 @@
   .app { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--side) 270px, var(--page) 270px); }
 
   /* sidebar */
-  .side { background: var(--side); color: var(--side-fg); display: flex; flex-direction: column; padding: 18px 10px; position: sticky; top: 0; height: 100vh; }
-  .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 20px; }
+  .side { background: var(--side); color: var(--side-fg); display: flex; flex-direction: column; padding: 18px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 20px; flex: none; }
   .logo { width: 36px; height: 36px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
   .brand b { color: #fff; font-size: 17px; font-weight: 600; }
   .grp { font-size: 11px; letter-spacing: 1.6px; color: var(--side-muted); padding: 18px 12px 8px; font-weight: 500; }
-  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav { display: flex; flex-direction: column; gap: 2px; flex: none; }
   .nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--side-fg); text-decoration: none; font-size: 14.5px; }
   .nav a svg { width: 19px; height: 19px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .nav a:hover { background: #1d1d1d; }
