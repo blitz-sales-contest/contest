@@ -514,13 +514,12 @@
   },
   {
    "deal": "CASEGEAR",
-   "deal_id": null,
+   "deal_id": "360907752159",
    "rep": "Prathush Nair",
-   "signed": "2026-12-10",
+   "signed": "2026-12-16",
    "accounts": [
     "CASEGEAR"
    ],
-   "via": "first order this quarter",
    "orders": {
     "2026-12": 4
    }
@@ -536,6 +535,30 @@
    "orders": {
     "2026-12": 84
    }
+  },
+  {
+   "deal": "The Science of Good Health",
+   "deal_id": "381062468327",
+   "rep": "Krutika Pawar",
+   "signed": "2026-12-16",
+   "accounts": [],
+   "orders": {}
+  },
+  {
+   "deal": "Asaya",
+   "deal_id": "360605369036",
+   "rep": "Krutika Pawar",
+   "signed": "2026-12-17",
+   "accounts": [],
+   "orders": {}
+  },
+  {
+   "deal": "Rooted Actives",
+   "deal_id": "381833622255",
+   "rep": "Krutika Pawar",
+   "signed": "2026-12-17",
+   "accounts": [],
+   "orders": {}
   }
  ]
 }
