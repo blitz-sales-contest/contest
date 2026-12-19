@@ -559,6 +559,22 @@
    "signed": "2026-12-17",
    "accounts": [],
    "orders": {}
+  },
+  {
+   "deal": "Bino - RE+QCOMM",
+   "deal_id": "379975562970",
+   "rep": "Noor Mohammed",
+   "signed": "2026-12-18",
+   "accounts": [],
+   "orders": {}
+  },
+  {
+   "deal": "FlavorFy - RE+QCOMM",
+   "deal_id": "379975562960",
+   "rep": "Noor Mohammed",
+   "signed": "2026-12-18",
+   "accounts": [],
+   "orders": {}
   }
  ]
 }
